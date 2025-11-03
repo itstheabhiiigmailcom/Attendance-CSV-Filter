@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
-const inputFile = '30-09-2025.csv';
-const outputFile = 'output3.csv';
+const inputFile = '31-10-25.csv';
+const outputFile = '03-11-25.csv';
 
 /* ==========================
    CONFIGURABLE FIELD INDEXES
@@ -106,7 +106,6 @@ function processCSV(inputPath, outputPath) {
   const raw = fs.readFileSync(inputPath, 'utf-8');
   let lines = raw.split(/\r?\n/).filter(isDataRow);
 
-  // ✅ CHANGE 1: Sort input lines by Name + DateTime before grouping
   lines.sort((a, b) => {
     const pa = a.split(',');
     const pb = b.split(',');
@@ -131,7 +130,6 @@ function processCSV(inputPath, outputPath) {
     const name = parts[COL_NAME].trim();
     const dateTimeRaw = parts[COL_DATE].trim();
 
-    // Robust date-time parsing
     let datePart = '';
     let timePart = '';
 
